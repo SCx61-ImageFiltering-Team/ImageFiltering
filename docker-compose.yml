@@ -1,0 +1,38 @@
+
+services:
+  ray-head:
+    build: .
+    container_name: ray-head
+    environment:
+      - RAY_AUTH_TOKEN_PATH=/root/.ray/auth_token
+    command: >
+      ray start --head
+      --port=6379
+      --dashboard-host=0.0.0.0
+      --num-cpus=0
+      --block
+    ports:
+      - "8265:8265"
+      - "6379:6379"
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+      - /home/adminmohamed/.ray/auth_token:/root/.ray/auth_token:ro
+      - /mnt/c/Users/Admin/Downloads/archive/seg_train/seg_train:/dataset:ro
+
+  ray-worker:
+    build: .
+    environment:
+      - RAY_AUTH_TOKEN_PATH=/root/.ray/auth_token
+    command: >
+      ray start
+      --address=ray-head:6379
+      --num-cpus=1
+      --block
+    depends_on:
+      - ray-head
+    volumes:
+      - ./data:/app/data
+      - ./src:/app/src
+      - /home/adminmohamed/.ray/auth_token:/root/.ray/auth_token:ro
+      - /mnt/c/Users/Admin/Downloads/archive/seg_train/seg_train:/dataset:ro

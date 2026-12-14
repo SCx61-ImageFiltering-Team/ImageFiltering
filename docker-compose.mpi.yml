@@ -1,0 +1,92 @@
+
+services:
+  mpi-node1:
+    image: imagefiltering-mpi:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.mpi
+    hostname: mpi-node1
+    container_name: mpi-node1
+    command:
+      - bash
+      - -lc
+      - |
+        mkdir -p /root/.ssh /run/sshd
+        cp /tmp/mpi-ssh/id_ed25519 /root/.ssh/id_ed25519
+        cp /tmp/mpi-ssh/authorized_keys /root/.ssh/authorized_keys
+        chmod 700 /root/.ssh
+        chmod 600 /root/.ssh/id_ed25519 /root/.ssh/authorized_keys
+        ssh-keygen -A
+        service ssh start
+        exec sleep infinity
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./.mpi-ssh:/tmp/mpi-ssh:ro
+      - /mnt/c/Users/Admin/Downloads/archive/seg_train/seg_train:/dataset:ro
+
+  mpi-node2:
+    image: imagefiltering-mpi:latest
+    hostname: mpi-node2
+    container_name: mpi-node2
+    command:
+      - bash
+      - -lc
+      - |
+        mkdir -p /root/.ssh /run/sshd
+        cp /tmp/mpi-ssh/id_ed25519 /root/.ssh/id_ed25519
+        cp /tmp/mpi-ssh/authorized_keys /root/.ssh/authorized_keys
+        chmod 700 /root/.ssh
+        chmod 600 /root/.ssh/id_ed25519 /root/.ssh/authorized_keys
+        ssh-keygen -A
+        service ssh start
+        exec sleep infinity
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./.mpi-ssh:/tmp/mpi-ssh:ro
+      - /mnt/c/Users/Admin/Downloads/archive/seg_train/seg_train:/dataset:ro
+
+  mpi-node3:
+    image: imagefiltering-mpi:latest
+    hostname: mpi-node3
+    container_name: mpi-node3
+    command:
+      - bash
+      - -lc
+      - |
+        mkdir -p /root/.ssh /run/sshd
+        cp /tmp/mpi-ssh/id_ed25519 /root/.ssh/id_ed25519
+        cp /tmp/mpi-ssh/authorized_keys /root/.ssh/authorized_keys
+        chmod 700 /root/.ssh
+        chmod 600 /root/.ssh/id_ed25519 /root/.ssh/authorized_keys
+        ssh-keygen -A
+        service ssh start
+        exec sleep infinity
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./.mpi-ssh:/tmp/mpi-ssh:ro
+      - /mnt/c/Users/Admin/Downloads/archive/seg_train/seg_train:/dataset:ro
+
+  mpi-node4:
+    image: imagefiltering-mpi:latest
+    hostname: mpi-node4
+    container_name: mpi-node4
+    command:
+      - bash
+      - -lc
+      - |
+        mkdir -p /root/.ssh /run/sshd
+        cp /tmp/mpi-ssh/id_ed25519 /root/.ssh/id_ed25519
+        cp /tmp/mpi-ssh/authorized_keys /root/.ssh/authorized_keys
+        chmod 700 /root/.ssh
+        chmod 600 /root/.ssh/id_ed25519 /root/.ssh/authorized_keys
+        ssh-keygen -A
+        service ssh start
+        exec sleep infinity
+    volumes:
+      - ./src:/app/src
+      - ./data:/app/data
+      - ./.mpi-ssh:/tmp/mpi-ssh:ro
+      - /mnt/c/Users/Admin/Downloads/archive/seg_train/seg_train:/dataset:ro
