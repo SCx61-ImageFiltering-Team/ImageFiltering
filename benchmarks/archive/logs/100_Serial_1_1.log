@@ -1,0 +1,3 @@
+Images processed: 100
+Filters applied: Grayscale, Gaussian Blur, Canny Edges, CLAHE Contrast Enhancement
+Execution time: 0.2742 seconds

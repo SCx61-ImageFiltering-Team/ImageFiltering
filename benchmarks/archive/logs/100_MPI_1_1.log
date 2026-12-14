@@ -1,0 +1,4 @@
+MPI Nodes/Processes: 1
+Images processed: 100
+Filters applied: Grayscale, Gaussian Blur, Canny Edges, CLAHE Contrast Enhancement
+Execution time: 0.1856 seconds

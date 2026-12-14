@@ -1,0 +1,6 @@
+2026-12-11 21:14:21,333	INFO worker.py:1831 -- Connecting to existing Ray cluster at address: ray-head:6379...
+2026-12-11 21:14:21,352	INFO worker.py:2025 -- Connected to Ray cluster.
+Images processed: 100
+Filters applied: Grayscale, Gaussian Blur, Canny Edges, CLAHE Contrast Enhancement
+Workers (CPUs): 1
+Execution time: 3.4350 seconds

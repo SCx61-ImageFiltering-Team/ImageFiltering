@@ -1,0 +1,15 @@
+dataset_size,method,workers,runs,median_seconds,speedup,correctness
+100,MPI,1,3,0.1651,1.3234,verified
+100,MPI,2,3,0.0869,2.5144,verified
+100,MPI,4,3,0.1714,1.2748,verified
+100,Ray,1,3,3.6672,0.0596,verified
+100,Ray,2,3,2.0036,0.1091,verified
+100,Ray,4,3,1.7841,0.1225,verified
+100,Serial,1,3,0.2185,1.0000,verified
+1000,MPI,1,3,1.2183,1.7239,verified
+1000,MPI,2,3,1.3652,1.5384,verified
+1000,MPI,4,3,0.9660,2.1741,verified
+1000,Ray,1,3,10.8832,0.1930,verified
+1000,Ray,2,3,7.8412,0.2678,verified
+1000,Ray,4,3,7.8535,0.2674,verified
+1000,Serial,1,3,2.1002,1.0000,verified
