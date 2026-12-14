@@ -55,10 +55,6 @@ The final performance benchmark uses the complete training dataset.
 
 The dataset is mounted into Docker containers as a read-only volume. During performance benchmarks, filtered output images are not saved to avoid unnecessary disk usage.
 
-### Dataset Distribution
-
-![Dataset Distribution](docs/screenshots/dataset_14034.png)
-
 ## 4. Image Processing Pipeline
 
 Each input image is processed using four independent filters:
