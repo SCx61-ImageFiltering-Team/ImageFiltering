@@ -1,6 +1,8 @@
-# Distributed Image Filtering using Serial, MPI, and Ray
+# Distributed Image Filtering Using Serial, MPI, and Ray
 
 ## 1. Project Overview
+
+Processing large image datasets can be time-consuming when every image is handled sequentially.
 
 This project implements and evaluates an image filtering system using three different processing approaches:
 
@@ -8,11 +10,11 @@ This project implements and evaluates an image filtering system using three diff
 - **MPI:** Distributed image processing using mpi4py and Open MPI.
 - **Ray:** Distributed image processing using Ray remote tasks.
 
-The project aims to:
+The main objectives are:
 
 - Implement the same image processing operations using Serial, MPI, and Ray.
 - Compare execution time and scalability using different process and worker counts.
-- Verify the correctness of distributed outputs against the Serial implementation.
+- Verify distributed outputs against the Serial implementation.
 - Process a large image dataset.
 - Provide a web application for uploading images and viewing filtered results.
 
@@ -43,19 +45,19 @@ The project uses the Intel Image Classification dataset, which contains six cate
 
 The complete training dataset contains **14,034 images**.
 
-| Dataset | Number of Images |
-|---|---:|
-| Initial test dataset | 100 |
-| Intermediate dataset | 1,000 |
-| Final benchmark dataset | 14,034 |
+| Dataset                 | Number of Images |
+| ----------------------- | ---------------: |
+| Initial test dataset    |              100 |
+| Intermediate dataset    |            1,000 |
+| Final benchmark dataset |           14,034 |
 
-The final benchmark uses all 14,034 training images.
+The final performance benchmark uses the complete training dataset.
 
 The dataset is mounted into Docker containers as a read-only volume. During performance benchmarks, filtered output images are not saved to avoid unnecessary disk usage.
 
 ### Dataset Distribution
 
-![Intel Image Classification Dataset](docs/screenshots/dataset_14034.png)
+
 
 ## 4. Image Processing Pipeline
 
@@ -92,9 +94,8 @@ ImageFiltering/
 │   ├── full_14034_summary.csv
 │   ├── run_benchmarks.sh
 │   ├── plot_results.py
-│   ├── logs/
-│   │   └── full_14034/
-│   └── archive/
+│   ├── archive/
+│   └── logs/
 ├── tests/
 │   └── test_correctness.py
 ├── docs/
@@ -111,6 +112,7 @@ ImageFiltering/
 ├── docker-compose.yml
 ├── docker-compose.mpi.yml
 ├── requirements.txt
+├── CONTRIBUTIONS.md
 └── README.md
 ```
 
@@ -128,7 +130,7 @@ The project requires:
 ### Clone the Project
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone <https://github.com/SCx61-ImageFiltering-Team>
 cd ImageFiltering
 ```
 
@@ -165,7 +167,9 @@ seg_train/
     └── street/
 ```
 
-The Docker Compose configuration mounts the dataset from the configured host directory:
+The Docker Compose configuration mounts the dataset from the configured host directory.
+
+For the original tested environment, the dataset path was:
 
 ```text
 /mnt/c/Users/Admin/Downloads/archive/seg_train/seg_train
@@ -175,12 +179,180 @@ If the dataset is stored elsewhere, update the dataset volume paths in the Docke
 
 ## 7. Implementations
 
-### Serial Implementation
+### 7.1 Serial Implementation
 
 The Serial implementation processes images sequentially using Python and OpenCV.
 
 It serves as the baseline for performance comparisons.
 
-### MPI Implementation
+### 7.2 MPI Implementation
 
-The MPI implementation uses mpi4py and Open MPI
+The MPI implementation uses **mpi4py** and **Open MPI** to distribute image processing tasks across multiple processes.
+
+The workload is divided among MPI processes, allowing multiple images to be processed concurrently.
+
+The implementation is containerized using Docker and configured through `docker-compose.mpi.yml`.
+
+### 7.3 Ray Implementation
+
+The Ray implementation uses Ray remote tasks to distribute image processing workloads.
+
+Images are submitted as independent remote tasks, allowing Ray to schedule processing across available workers.
+
+The Ray cluster is containerized using Docker Compose.
+
+## 8. Distributed Execution Environment
+
+Docker is used to create isolated execution environments for MPI and Ray.
+
+### MPI Environment
+
+The MPI environment contains four MPI nodes:
+
+- `mpi-node1`
+- `mpi-node2`
+- `mpi-node3`
+- `mpi-node4`
+
+These containers run on the same physical laptop. They represent separate execution containers, not four physical computers.
+
+### Ray Environment
+
+The Ray environment contains:
+
+- One Ray head node.
+- Four Ray worker containers.
+
+The worker containers provide distributed task execution through the Ray cluster.
+
+**Hardware note:** All distributed experiments were performed on the same laptop. Therefore, the results represent container-based distributed execution on one physical machine.
+
+## 9. Streamlit Web Application
+
+The project includes a Streamlit web application that provides a simple interface for image filtering.
+
+The application allows users to:
+
+1. Upload an image.
+2. Process the uploaded image.
+3. View the original image.
+4. View the four filtered results.
+5. Download the processed images.
+
+### Run the Application
+
+Activate the Python virtual environment and run:
+
+```bash
+streamlit run app/streamlit_app.py
+```
+
+Open the local address displayed by Streamlit, normally:
+
+```text
+http://localhost:8501
+```
+
+The web application processes uploaded images locally through its image filtering pipeline.
+
+## 10. Correctness Testing
+
+Correctness is verified by comparing the outputs of distributed implementations against the Serial implementation.
+
+The project includes:
+
+```text
+tests/test_correctness.py
+```
+
+The comparison checks:
+
+- Missing output files.
+- Extra output files.
+- Different image outputs.
+
+### Verified Results
+
+For the 100-image correctness test:
+
+| Comparison    | Serial Files | Compared Files | Missing | Extra | Different |
+| ------------- | -----------: | -------------: | ------: | ----: | --------: |
+| Serial vs MPI |          400 |            400 |       0 |     0 |         0 |
+| Serial vs Ray |          400 |            400 |       0 |     0 |         0 |
+
+Both comparisons passed.
+
+Each input image generates four filtered outputs, which explains the 400 output files.
+
+## 11. Performance Benchmarking
+
+The project evaluates performance using the complete training dataset.
+
+Each configuration was executed three times, and the median execution time was used for comparison.
+
+Filtered output images were not saved during these performance benchmarks.
+
+### Benchmark Results
+
+| Implementation | Processes / Workers | Median Execution Time (seconds) | Speedup |
+| -------------- | ------------------: | ------------------------------: | ------: |
+| Serial         |                   1 |                          142.97 |   1.00× |
+| MPI            |                   1 |                          113.06 |   1.26× |
+| MPI            |                   2 |                           65.57 |   2.18× |
+| MPI            |                   4 |                           55.44 |   2.58× |
+| Ray            |                   1 |                          231.57 |   0.62× |
+| Ray            |                   2 |                          160.75 |   0.89× |
+| Ray            |                   4 |                          163.77 |   0.87× |
+
+### Execution Time Comparison
+
+
+
+### Speedup Comparison
+
+
+
+### Performance Analysis
+
+The results show that:
+
+- MPI achieved the best performance with four processes.
+- MPI with four processes was approximately 2.58 times faster than the Serial baseline.
+- MPI performance improved as the number of processes increased in the tested configurations.
+- Ray was slower than the Serial implementation in these experiments.
+
+Ray's performance was affected by task scheduling, communication overhead, and container-based execution overhead.
+
+These results demonstrate that the choice of distributed framework and workload configuration can significantly affect performance.
+
+## 12. Known Issues and Troubleshooting
+
+Some technical issues occurred during development, including Ray authentication configuration and MPI SSH connectivity.
+
+These issues were investigated and resolved during project development.
+
+Further technical details are documented in:
+
+```text
+docs/FAILURE_LOG.md
+```
+
+## 13. Team Contributions
+
+The project was developed as a team project.
+
+Team member names and responsibilities are documented in:
+
+```text
+CONTRIBUTIONS.md
+```
+
+## 14. Conclusion
+
+This project demonstrates how image filtering workloads can be implemented using Serial, MPI, and Ray.
+
+The experimental results show that MPI achieved the best performance among the tested configurations, while Ray introduced additional overhead in this particular environment.
+
+The project also includes correctness verification, performance benchmarking, Docker-based distributed environments, and a Streamlit web application.
+
+Overall, the project demonstrates the importance of selecting an appropriate distributed computing framework and evaluating its performance under realistic execution conditions.
