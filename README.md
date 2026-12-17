@@ -355,3 +355,9 @@ The experimental results show that MPI achieved the best performance among the t
 The project also includes correctness verification, performance benchmarking, Docker-based distributed environments, and a Streamlit web application.
 
 Overall, the project demonstrates the importance of selecting an appropriate distributed computing framework and evaluating its performance under realistic execution conditions.
+
+##Project Demo
+
+Watch our project demonstration video to see the image filtering system, the four filters, the distributed implementations (Serial, MPI, and Ray), and the performance comparison.
+
+"Watch the Project Demo Video" (docs/demo/Distributed_Image_Filtering_Final_Video.mp4)
